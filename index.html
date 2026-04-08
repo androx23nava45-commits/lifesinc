@@ -1,0 +1,37 @@
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    // 1. CONEXIÓN (Reemplaza con tus datos de Supabase)
+    const SUPABASE_URL = 'TU_URL_AQUÍ';
+    const SUPABASE_KEY = 'TU_KEY_ANON_AQUÍ';
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // 2. FUNCIÓN PARA GUARDAR DATOS
+    async function saveToSupabase(data) {
+        const { error } = await supabase
+            .from('profiles')
+            .upsert({ 
+                id: 'un-id-de-prueba-123', // Luego usaremos el ID del usuario real
+                wake_up_time: data.wake,
+                work_start: data.workS,
+                work_end: data.workE,
+                hobbies: data.hobbies 
+            });
+
+        if (error) console.error('Error guardando:', error);
+        else console.log('¡Datos sincronizados en la nube!');
+    }
+
+    // 3. ACTUALIZAR TU FUNCIÓN EXISTENTE
+    function finishOnboarding() {
+        userData.wake = document.getElementById('wakeTime').value;
+        userData.workS = document.getElementById('workStart').value;
+        userData.workE = document.getElementById('workEnd').value;
+        
+        saveToSupabase(userData); // <--- Guardamos en el servidor gratuito
+        
+        document.getElementById('onboarding').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+        renderCalendar();
+    }
+</script>
